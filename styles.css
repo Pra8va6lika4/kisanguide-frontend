@@ -1,0 +1,86 @@
+:root {
+  --bg: #0b1220;
+  --card: #121a2b;
+  --text: #e6e9f0;
+  --muted: #9aa4b2;
+  --primary: #3b82f6;
+  --primary-600: #2563eb;
+  --danger: #ef4444;
+  --success: #16a34a;
+  --border: #1f2a44;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1000px 500px at 10% 10%, #13213a, #0b1220 50%), var(--bg);
+  color: var(--text);
+}
+
+.container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+h1 { margin: 0 0 6px; font-size: 28px; }
+.subtitle { margin: 0 0 24px; color: var(--muted); }
+
+form { display: grid; gap: 16px; }
+
+.form-group { display: grid; gap: 8px; }
+label { font-weight: 600; }
+.req { color: var(--primary); margin-left: 4px; }
+
+input[type="text"], input[type="tel"], select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0f1627;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+
+fieldset { border: 1px dashed var(--border); border-radius: 12px; padding: 12px 14px; }
+legend { padding: 0 6px; color: var(--muted); }
+.options { display: grid; gap: 10px; }
+.options.inline { grid-auto-flow: column; justify-content: start; gap: 18px; }
+
+.hint { color: var(--muted); font-size: 12px; }
+.error { color: var(--danger); font-size: 12px; min-height: 16px; }
+.success { color: var(--success); margin-top: 12px; }
+.hidden { display: none; }
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .card { padding: 20px; }
+  .options.inline { grid-auto-flow: row; }
+}
+
+
